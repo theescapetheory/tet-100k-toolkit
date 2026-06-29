@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100K-Funnel-Analyse — The Escape Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- ===================================================================
+     100K-FUNNEL-ANALYSE  (MERGE: deterministische Funnel-Check-Engine
+     + mächtige KI-Analyse-Optik). Geschenk fürs Business Breakfast.
+     CTA = EIN Button → Strategie-Call (iClosed). Benchmarks im STAGES-Block.
+     ⚠️ CONFIG.callUrl: durch echten iClosed-Kalender-Link (Grid) ersetzen.
+     =================================================================== -->
+<style>
+  :root{
+    --navy:#0d1c32;--navy-2:#13263f;--navy-3:#1b3251;
+    --hellblau:#b3dde9;--tetblau:#bfd7e8;--camel:#cdb08f;--gelb:#FDDF5B;
+    --green:#7fd18c;--orange:#f0b860;--red:#f08a8a;
+    --muted:rgba(255,255,255,.6);--line:rgba(179,221,233,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Jost',system-ui,sans-serif;letter-spacing:-.01em;background:var(--navy);color:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .serif{font-family:'Playfair Display',serif;letter-spacing:0}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  .hidden{display:none!important}
+  .hl{color:var(--hellblau)} .cam{color:var(--camel)} .muted{color:var(--muted)}
+
+  /* status bar */
+  .statusbar{background:linear-gradient(90deg,var(--navy-2),var(--navy-3));border-bottom:1px solid var(--line)}
+  .statusbar .row{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:11px 20px;flex-wrap:wrap;gap:8px}
+  .bm{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--hellblau);font-weight:600}
+  .bm .dot{width:7px;height:7px;border-radius:50%;background:var(--camel)}
+  .aibadge{display:inline-flex;align-items:center;gap:8px;background:rgba(127,209,140,.12);border:1px solid rgba(127,209,140,.4);border-radius:99px;padding:5px 12px;font-size:11.5px;color:#bfe9d4;font-weight:500}
+  .aibadge .p{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,209,140,.5)}70%{box-shadow:0 0 0 7px rgba(127,209,140,0)}100%{box-shadow:0 0 0 0 rgba(127,209,140,0)}}
+
+  /* intro */
+  .intro{text-align:center;padding:64px 20px 50px;background:radial-gradient(120% 90% at 50% -10%, rgba(179,221,233,.14), transparent 60%)}
+  .kicker{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--camel);border:1px solid rgba(205,176,143,.4);padding:7px 16px;border-radius:100px;margin-bottom:22px}
+  .intro h1{font-family:'Playfair Display',serif;font-size:clamp(32px,6.2vw,52px);font-weight:800;line-height:1.05;margin-bottom:16px}
+  .intro h1 em{font-style:normal;color:var(--hellblau)}
+  .intro p{max-width:540px;margin:0 auto 30px;color:rgba(255,255,255,.82);font-size:clamp(15px,2.4vw,18px)}
+  .meta-note{margin-top:16px;font-size:12.5px;color:rgba(255,255,255,.4)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--gelb);color:var(--navy);font-weight:700;font-size:16px;border:none;padding:16px 30px;border-radius:14px;cursor:pointer;transition:transform .15s;text-decoration:none}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.big{font-size:17px;padding:18px 34px}
+
+  /* form */
+  .form{padding:30px 0 60px}
+  .progress-wrap{position:sticky;top:0;background:rgba(13,28,50,.93);backdrop-filter:blur(8px);padding:13px 0;z-index:5;border-bottom:1px solid var(--line);margin-bottom:6px}
+  .progress-wrap .wrap{display:flex;align-items:center;gap:14px}
+  .bar{flex:1;height:6px;background:var(--navy-3);border-radius:100px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--hellblau),var(--gelb));transition:width .3s}
+  .pct{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+  .stage{background:var(--navy-2);border:1px solid var(--line);border-radius:18px;padding:24px 22px;margin-top:18px}
+  .stage .head{display:flex;align-items:center;gap:13px;margin-bottom:6px}
+  .stage .snum{width:38px;height:38px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;background:rgba(179,221,233,.12);color:var(--hellblau);border:1px solid rgba(179,221,233,.3)}
+  .stage h2{font-size:clamp(18px,3.2vw,22px);font-weight:700}
+  .stage .sdesc{color:var(--muted);font-size:13.5px;margin:0 0 16px 51px}
+  @media(max-width:560px){.stage .sdesc{margin-left:0}}
+  .field{margin-top:14px}
+  .field label{display:block;font-size:14.5px;font-weight:600;margin-bottom:5px}
+  .field .hint{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+  .inrow{display:flex;align-items:center;gap:10px}
+  .inrow input{flex:1;background:var(--navy);border:1px solid var(--line);border-radius:11px;color:#fff;font-family:inherit;font-size:16px;padding:13px 15px;outline:none;transition:border-color .15s}
+  .inrow input:focus{border-color:var(--hellblau)}
+  .inrow .unit{color:var(--muted);font-size:15px;min-width:30px}
+  .skip{font-size:12.5px;color:rgba(255,255,255,.4);margin-top:6px;cursor:pointer;display:inline-block;text-decoration:underline;text-underline-offset:2px}
+  .skip.on{color:var(--camel)}
+  .seg{display:flex;gap:8px;margin-bottom:6px}
+  .seg button{flex:1;background:var(--navy);border:1px solid var(--line);color:var(--muted);font-family:inherit;font-size:14px;font-weight:600;padding:11px;border-radius:11px;cursor:pointer}
+  .seg button.active{background:rgba(179,221,233,.14);border-color:var(--hellblau);color:#fff}
+  .submit-row{margin-top:26px;text-align:center}
+
+  /* result */
+  .result{padding:30px 0 60px}
+  .res-hero{text-align:center;margin:10px 0 24px}
+  .res-hero .label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .res-hero h1{font-family:'Playfair Display',serif;font-size:clamp(25px,4.6vw,38px);font-weight:800;line-height:1.12}
+  .res-hero h1 em{font-style:normal;color:var(--gelb)}
+
+  .topgrid{display:grid;grid-template-columns:170px 1fr;gap:16px;margin-bottom:22px}
+  @media(max-width:600px){.topgrid{grid-template-columns:1fr}}
+  .gaugecard{background:linear-gradient(180deg,var(--navy-2),var(--navy));border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+  .gaugecard .ring{position:relative;width:120px;height:120px;margin:0 auto}
+  .gaugecard .big{position:absolute;inset:0;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:30px;font-weight:800;color:var(--hellblau)}
+  .gaugecard .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+
+  .priority{background:linear-gradient(135deg,rgba(240,138,138,.16),rgba(240,184,96,.10));border:1px solid rgba(240,138,138,.35);border-radius:18px;padding:22px 24px}
+  .priority.allgood{background:linear-gradient(135deg,rgba(127,209,140,.16),rgba(179,221,233,.10));border-color:rgba(127,209,140,.4)}
+  .priority .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--red)}
+  .priority.allgood .tag{color:var(--green)}
+  .priority h3{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;margin:6px 0 8px}
+  .priority p{font-size:14.5px;color:rgba(255,255,255,.85)} .priority p b{color:var(--gelb)}
+
+  .sec-h{display:flex;align-items:baseline;gap:12px;margin:30px 0 4px}
+  .sec-h .n{font-family:'Playfair Display',serif;font-size:17px;color:var(--camel);font-weight:700}
+  .sec-h h3{font-size:19px;font-weight:700}
+  .sec-sub{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+
+  /* funnel leak bars */
+  .leak{background:var(--navy-2);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .lrow{display:flex;align-items:center;gap:12px;margin:7px 0}
+  .lrow .ln{font-size:13px;color:var(--muted);min-width:118px}
+  @media(max-width:560px){.lrow .ln{min-width:90px;font-size:11.5px}}
+  .lrow .lbar{height:34px;border-radius:8px;display:flex;align-items:center;padding:0 12px;font-size:12.5px;font-weight:700;color:var(--navy)}
+  .lbar.g{background:linear-gradient(90deg,#7fd18c,#9bdfa6)} .lbar.y{background:linear-gradient(90deg,#f0b860,#f3c87f)} .lbar.r{background:linear-gradient(90deg,#f08a8a,#f4a3a3)} .lbar.u{background:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+
+  /* stage cards */
+  .stagecard{background:var(--navy-2);border:1px solid var(--line);border-radius:15px;padding:16px 20px;margin-bottom:12px;border-left:4px solid var(--line)}
+  .stagecard.g{border-left-color:var(--green)}.stagecard.y{border-left-color:var(--orange)}.stagecard.r{border-left-color:var(--red)}.stagecard.u{border-left-color:rgba(255,255,255,.25)}
+  .sc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .stagecard h4{font-size:16px;font-weight:700}
+  .pill{font-size:11px;font-weight:700;padding:4px 11px;border-radius:100px;white-space:nowrap}
+  .pill.g{background:rgba(127,209,140,.16);color:var(--green)}.pill.y{background:rgba(240,184,96,.16);color:var(--orange)}.pill.r{background:rgba(240,138,138,.16);color:var(--red)}.pill.u{background:rgba(255,255,255,.08);color:var(--muted)}
+  .kpis{margin-top:10px;display:flex;flex-direction:column;gap:7px}
+  .kpi{display:flex;align-items:center;gap:9px;font-size:13.5px}
+  .kpi .kdot{width:9px;height:9px;border-radius:50%;flex:none}
+  .kdot.g{background:var(--green)}.kdot.y{background:var(--orange)}.kdot.r{background:var(--red)}.kdot.u{background:rgba(255,255,255,.3)}
+  .kpi .kn{color:var(--muted)} .kpi .kv{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+  .kpi .kfix{flex-basis:100%;margin-left:18px;font-size:12.5px;color:var(--orange)}
+
+  /* blueprint */
+  .bp{background:radial-gradient(120% 120% at 50% 0%,var(--navy-3),var(--navy));border:1px solid var(--line);border-radius:18px;padding:8px;overflow-x:auto}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:middle}
+
+  .lock{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--camel);background:rgba(205,176,143,.1);border:1px solid var(--line);border-radius:8px;padding:7px 12px;margin-top:8px}
+
+  /* forecast */
+  .fc-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12.5px}
+  .fc-legend span{display:flex;align-items:center;gap:8px} .fc-legend i{width:18px;height:3px;border-radius:2px}
+
+  /* CTA */
+  .ctaband{text-align:center;margin-top:34px;padding:40px 22px;background:radial-gradient(120% 120% at 50% 0%, rgba(179,221,233,.12), transparent 60%);border:1px solid var(--line);border-radius:22px}
+  .ctaband h2{font-family:'Playfair Display',serif;font-size:clamp(23px,4.4vw,34px);font-weight:800;margin-bottom:12px}
+  .ctaband p{color:rgba(255,255,255,.82);max-width:480px;margin:0 auto 24px;font-size:15px}
+  .micro{margin-top:18px;font-size:12.5px;color:var(--muted);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .restart{margin-top:22px;text-align:center}
+  .restart button{background:none;border:none;color:var(--muted);font-family:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+  .foot{text-align:center;color:rgba(255,255,255,.3);font-size:12px;padding:24px 22px 46px}
+</style>
+</head>
+<body>
+
+<div class="statusbar"><div class="row">
+  <div class="bm"><span class="dot"></span>The Escape Theory · 100K-Engine</div>
+  <div class="aibadge"><span class="p"></span>Analyse-Engine · powered by Claude</div>
+</div></div>
+
+<!-- ===== INTRO ===== -->
+<section id="intro" class="intro">
+  <span class="kicker">Dein Geschenk · Business Breakfast</span>
+  <h1>Die <em>100K-Funnel-Analyse</em></h1>
+  <p>Trag deine echten Zahlen ein — in 2 Minuten röntgt unsere Engine deinen Funnel: <strong>wo du gerade Geld verlierst</strong>, was du zuerst anpacken musst und welcher KI-Hebel dich auf die nächste Stufe bringt.</p>
+  <button class="btn big" onclick="start()">Funnel-Analyse starten →</button>
+  <div class="meta-note">Deine Zahlen bleiben in deinem Browser — nichts wird gespeichert oder gesendet.</div>
+</section>
+
+<!-- ===== FORM ===== -->
+<section id="form" class="form hidden">
+  <div class="progress-wrap"><div class="wrap"><div class="bar"><i id="barfill"></i></div><span class="pct" id="pct">0%</span></div></div>
+  <div class="wrap" id="stages"></div>
+  <div class="wrap submit-row"><button class="btn big" onclick="evaluate()">Analyse auswerten →</button></div>
+</section>
+
+<!-- ===== RESULT ===== -->
+<section id="result" class="result hidden">
+  <div class="wrap">
+    <div class="res-hero"><div class="label">Deine 100K-Funnel-Diagnose</div><h1 id="resTitle"></h1></div>
+    <div class="topgrid">
+      <div class="gaugecard">
+        <div class="ring">
+          <svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle id="gaugeArc" cx="60" cy="60" r="52" fill="none" stroke="#b3dde9" stroke-width="10" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" transform="rotate(-90 60 60)"/></svg>
+          <div class="big" id="gaugeNum">–</div>
+        </div>
+        <div class="lbl">Funnel-Gesundheit</div>
+      </div>
+      <div id="priority"></div>
+    </div>
+
+    <div class="sec-h"><span class="n">01</span><h3>Wo dein Funnel leckt</h3></div>
+    <div class="sec-sub">Deine Stufen auf einen Blick — rot = größter Verlust.</div>
+    <div class="leak" id="leak"></div>
+
+    <div class="sec-h"><span class="n">02</span><h3>Stufe für Stufe</h3></div>
+    <div class="sec-sub">Deine Werte gegen die Benchmarks von über 2.000 Funnels.</div>
+    <div id="cards"></div>
+
+    <div class="sec-h"><span class="n">03</span><h3>Dein vollautomatisierter KI-Funnel</h3></div>
+    <div class="sec-sub">An jedem Knoten übernimmt KI die Arbeit. <span class="cam">Markiert = dein nächster Hebel</span>.</div>
+    <div class="bp" id="bp"></div>
+    <div class="legend">
+      <span><i style="background:#b3dde9"></i>Funnel-Knoten</span>
+      <span><i style="background:#FDDF5B"></i>dein nächster Hebel</span>
+      <span><i style="background:#7fd18c"></i>KI-Schicht — das verbindende Glied</span>
+    </div>
+
+    <div class="sec-h"><span class="n">04</span><h3>Dein Weg zu 100K — zwei Tempi</h3></div>
+    <div class="sec-sub">Bei gleichem Aufwand: weiter von Hand vs. mit dem KI-Funnel.</div>
+    <div class="leak" style="padding:14px 16px">
+      <svg viewBox="0 0 720 220" width="100%" preserveAspectRatio="xMidYMid meet" font-family="Jost, sans-serif">
+        <line x1="48" y1="180" x2="700" y2="180" stroke="#33495f" stroke-width="1.5"/>
+        <line x1="48" y1="20" x2="48" y2="180" stroke="#33495f" stroke-width="1.5"/>
+        <text x="40" y="28" text-anchor="end" fill="#7d93a8" font-size="10">100k</text>
+        <text x="40" y="180" text-anchor="end" fill="#7d93a8" font-size="10">heute</text>
+        <polyline fill="none" stroke="#7d93a8" stroke-width="2.5" stroke-dasharray="5 5" points="48,172 250,158 460,138 700,118"/>
+        <text x="540" y="132" fill="#9fb4c6" font-size="11">von Hand → stagniert</text>
+        <path d="M48,172 C200,150 280,80 380,58 C520,30 620,24 700,22 L700,180 L48,180 Z" fill="rgba(179,221,233,.08)"/>
+        <polyline fill="none" stroke="#b3dde9" stroke-width="3" points="48,172 220,150 380,58 540,32 700,22"/>
+        <circle cx="380" cy="58" r="5" fill="#7fd18c"/>
+        <text x="392" y="50" fill="#bfe9d4" font-size="11" font-weight="600">mit KI-Funnel</text>
+      </svg>
+      <div class="fc-legend">
+        <span><i style="background:#b3dde9"></i>mit KI-automatisiertem Funnel</span>
+        <span><i style="background:#7d93a8"></i>weiter von Hand</span>
+      </div>
+      <p class="muted" style="margin-top:10px;font-size:12px">Illustrative Modellrechnung — deine echten Zahlen werten wir im Call aus.</p>
+    </div>
+
+    <div class="ctaband">
+      <h2 class="serif">Diese Analyse zeigt das WAS.<br>Das WIE bauen wir mit dir.</h2>
+      <p>Du musst das nicht allein durchdringen — dafür gibt es uns. Im kostenlosen Strategie-Call werten wir deine echten Zahlen aus, lösen deinen Engpass und zeigen dir deinen ersten KI-Hebel.</p>
+      <a class="btn big" id="ctaCall" href="#" target="_blank" rel="noopener">📅 Strategie-Call buchen — kostenlos →</a>
+      <div class="micro"><span>✓ echte Auswertung deiner Zahlen</span><span>✓ dein erster KI-Hebel</span><span>✓ ohne Verpflichtung</span></div>
+      <div class="restart"><button onclick="restart()">↺ Analyse neu starten</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="foot">The Escape Theory · Experten für KI &amp; vollautomatisierten Funnel-Aufbau</div>
+
+<script>
+/* ===== CONFIG ===== */
+const CONFIG = {
+  // ⚠️ Anne: hier den echten iClosed-Kalender-Link (Grid) eintragen.
+  callUrl: "https://strategie.lovelifepassport.com/strategiejuni26?utm_source=funnel-analyse&utm_medium=tool&utm_campaign=business-breakfast-ki&utm_content=strategie-call"
+};
+document.getElementById('ctaCall').href = CONFIG.callUrl;
+
+/* ===== BENCHMARKS (Quelle: TET „Meta Ads Cheatcode V6") — zentral editierbar ===== */
+const STAGES = [
+  { key:'ad', num:'1', title:'Anzeige & Creative', kiName:'KI-Creative-Engine', kiDesc:'Hooks · Reels · Ad-Varianten am Band',
+    desc:'Zieht deine Anzeige überhaupt Aufmerksamkeit? Ohne Klicks hilft kein guter Funnel.',
+    kpis:[
+      {key:'ctr',label:'Klickrate (CTR)',unit:'%',hint:'Klicks pro 100 Impressionen. Stark ab 1,5 %.',dir:'up',g:1.5,y:1.0,fix:'Hook tauschen: 10–15 starke erste Sätze schreiben und in eigenen Ad-Sets gegeneinander testen.'},
+      {key:'freq',label:'Frequency',unit:'',hint:'Wie oft dieselbe Person die Anzeige sieht. Ab 3+ ermüdet das Creative.',dir:'down',g:2.5,y:3.5,fix:'Neue Creatives einsteuern oder Zielgruppe vergrößern — dein Bild/Video ist ausgelaufen.'},
+    ]},
+  { key:'lp', num:'2', title:'Landingpage & Opt-in', kiName:'KI-Landingpage', kiDesc:'Copy & A/B-Headlines automatisch',
+    desc:'Wandelt deine Seite Klicks in Kontakte? Gute Klicks an schwacher Seite verbrennen Budget.',
+    kpis:[
+      {key:'optin',label:'Opt-in-Rate',unit:'%',hint:'Anteil der Besucher, die sich eintragen. Stark ab 40 %.',dir:'up',g:40,y:20,fix:'Klareres Versprechen oben, weniger Felder, ein einziger CTA, Beweis/Logos rein.'},
+      {key:'cpl',label:'Kosten pro Lead (CPL)',unit:'€',hint:'Was dich ein Eintrag kostet. Wird gegen deinen Ziel-CPL gerechnet.',dir:'targetCPL',fix:'CPL über Ziel: erst CTR & Opt-in heben (senkt CPL automatisch), bevor du Budget hochdrehst.'},
+    ]},
+  { key:'mail', num:'3', title:'E-Mail & Nurturing', kiName:'KI-Nurture', kiDesc:'Sequenzen, die selbst nachfassen',
+    desc:'Erreichst du deine Leads nach dem Eintrag? Ohne Öffnungen läuft die Sequenz ins Leere.',
+    kpis:[
+      {key:'open',label:'Öffnungsrate',unit:'%',hint:'Anteil geöffneter Mails. Gesund ab 30 %.',dir:'up',g:30,y:25,fix:'Betreffzeilen testen, Liste bereinigen, Absendername menschlicher machen.'},
+    ]},
+  { key:'sell', num:'4', title:'Verkaufen', kiName:'KI-Setter', kiDesc:'qualifiziert & bucht Calls vor', hasPath:true,
+    desc:'Machst du aus Interessenten Kunden? Wähle deinen Weg — die Benchmarks unterscheiden sich.',
+    paths:{
+      call:{label:'Erstgespräch',kpis:[
+        {key:'showup',label:'Show-up-Rate',unit:'%',hint:'Wie viele gebuchte Calls erscheinen. Gut ab 75 %.',dir:'up',g:75,y:60,fix:'Erinnerungs-Sequenz (Mail+SMS) vor dem Call, Termin näher legen, Vorqualifikation schärfen.'},
+        {key:'close',label:'Abschlussrate im Call',unit:'%',hint:'Anteil der Calls, die zum Kunden werden. Stark ab 25 %.',dir:'up',g:25,y:15,fix:'Vorqualifikation + Gesprächsleitfaden schärfen — bessere Leads schlagen besseres Pitchen.'},
+      ]},
+      webinar:{label:'Webinar',kpis:[
+        {key:'showup',label:'Anmeldung → Show-up',unit:'%',hint:'Wie viele Angemeldete live dabei sind. Gut ab 40 %.',dir:'up',g:40,y:30,fix:'Erinnerungs-Mails am Tag, Reminder kurz vorher, klarer Aufhänger.'},
+        {key:'close',label:'Closing-Rate',unit:'%',hint:'Anteil der Teilnehmer, die kaufen. Stark ab 10 %.',dir:'up',g:10,y:5,fix:'Angebot/Pitch am Ende schärfen, Stick-Rate bis zum Pitch erhöhen.'},
+      ]},
+    }},
+  { key:'eco', num:'5', title:'Wirtschaftlichkeit', kiName:'KI-Analytics', kiDesc:'füllt dein Tracking-Sheet & findet den nächsten Hebel',
+    desc:'Rechnet sich das Ganze? Hier entscheidet sich, ob du skalieren kannst.',
+    kpis:[
+      {key:'price',label:'Angebotspreis',unit:'€',hint:'Preis deines Hauptangebots (für die Ziel-CPL-Berechnung).',dir:'info'},
+      {key:'l2c',label:'Lead → Kunde-Rate',unit:'%',hint:'Wie viele deiner Leads am Ende kaufen (Schätzung reicht).',dir:'info'},
+      {key:'roas',label:'ROAS',unit:'x',hint:'Umsatz ÷ Werbeausgaben. Gesund ab 3.',dir:'up',g:3,y:2,fix:'ROAS unter 2: nicht skalieren. Erst den ersten roten Engpass oben fixen.'},
+    ]},
+];
+const ORDER=['ad','lp','mail','sell','eco'];
+let sellPath='call';
+const data={};
+
+/* ---- form render (deterministische Engine, unverändert) ---- */
+function renderStages(){
+  const root=document.getElementById('stages');root.innerHTML='';
+  STAGES.forEach(st=>{
+    const el=document.createElement('div');el.className='stage';el.id='stage-'+st.key;
+    let html=`<div class="head"><div class="snum">${st.num}</div><h2>${st.title}</h2></div><p class="sdesc">${st.desc}</p>`;
+    if(st.hasPath){
+      html+=`<div class="seg" id="seg-sell"><button class="${sellPath==='call'?'active':''}" onclick="setPath('call')">Erstgespräch</button><button class="${sellPath==='webinar'?'active':''}" onclick="setPath('webinar')">Webinar</button></div>`;
+      html+=`<div id="sell-kpis">${renderKpis(st.paths[sellPath].kpis)}</div>`;
+    } else html+=renderKpis(st.kpis);
+    el.innerHTML=html;root.appendChild(el);
+  });
+  bindInputs();updateProgress();
+}
+function renderKpis(kpis){
+  return kpis.map(k=>`<div class="field" data-key="${k.key}"><label>${k.label}</label><div class="hint">${k.hint}</div>
+    <div class="inrow"><input type="number" inputmode="decimal" step="any" id="in-${k.key}" placeholder="z. B. …" oninput="onInput('${k.key}',this.value)"><span class="unit">${k.unit||''}</span></div>
+    <span class="skip" id="skip-${k.key}" onclick="toggleSkip('${k.key}')">Hab ich nicht / tracke ich nicht</span></div>`).join('');
+}
+function setPath(p){sellPath=p;['showup','close'].forEach(k=>delete data[k]);
+  document.querySelectorAll('#seg-sell button').forEach((b,i)=>b.classList.toggle('active',(i===0)===(p==='call')));
+  document.getElementById('sell-kpis').innerHTML=renderKpis(STAGES.find(s=>s.key==='sell').paths[p].kpis);bindInputs();updateProgress();}
+function bindInputs(){Object.keys(data).forEach(k=>{const el=document.getElementById('in-'+k);if(el&&data[k]!=='skip')el.value=data[k];if(data[k]==='skip'){const s=document.getElementById('skip-'+k);if(s)s.classList.add('on');}});}
+function onInput(key,val){if(val===''){delete data[key];}else{data[key]=parseFloat(val.replace(',','.'));const s=document.getElementById('skip-'+key);if(s)s.classList.remove('on');}updateProgress();}
+function toggleSkip(key){const s=document.getElementById('skip-'+key),inp=document.getElementById('in-'+key);if(data[key]==='skip'){delete data[key];s.classList.remove('on');}else{data[key]='skip';s.classList.add('on');if(inp)inp.value='';}updateProgress();}
+function allKpiKeys(){let keys=[];STAGES.forEach(st=>{(st.hasPath?st.paths[sellPath].kpis:st.kpis).forEach(k=>keys.push(k.key));});return keys;}
+function updateProgress(){const keys=allKpiKeys();const done=keys.filter(k=>data[k]!==undefined).length;const pct=Math.round(done/keys.length*100);document.getElementById('barfill').style.width=pct+'%';document.getElementById('pct').textContent=pct+'%';}
+
+/* ---- eval ---- */
+function rate(k,v){
+  if(v===undefined||v==='skip')return 'u';
+  if(k.dir==='info')return 'i';
+  if(k.dir==='up')return v>=k.g?'g':(v>=k.y?'y':'r');
+  if(k.dir==='down')return v<=k.g?'g':(v<=k.y?'y':'r');
+  if(k.dir==='targetCPL'){const price=data['price'],l2c=data['l2c'];if(price===undefined||l2c===undefined||price==='skip'||l2c==='skip')return 'i2';const t=price*(l2c/100);if(v<=t)return 'g';if(v<=t*1.5)return 'y';return 'r';}
+  return 'u';
+}
+function worst(s){if(s.includes('r'))return 'r';if(s.includes('y'))return 'y';if(s.some(x=>x==='g'))return 'g';return 'u';}
+
+function evaluate(){
+  const cards=document.getElementById('cards');cards.innerHTML='';
+  const stageStatus={};let firstRed=null,firstYellow=null,unknownCount=0,totalKpi=0,targetCPLnote='';
+  let scoreSum=0,scoreN=0;
+
+  STAGES.forEach(st=>{
+    const kpis=st.hasPath?st.paths[sellPath].kpis:st.kpis;const rows=[],statuses=[];
+    kpis.forEach(k=>{
+      const v=data[k.key];const r=rate(k,v);totalKpi++;
+      if(r==='u')unknownCount++;
+      if(r==='g'||r==='y'||r==='r'){statuses.push(r);scoreSum+=(r==='g'?1:(r==='y'?.5:0));scoreN++;}
+      let valTxt=(v===undefined)?'—':(v==='skip'?'nicht erfasst':v+(k.unit?(' '+k.unit):''));
+      rows.push({k,r,valTxt,dotClass:(r==='i'||r==='i2')?'u':r});
+      if(k.dir==='targetCPL'&&r!=='i2'&&data['price']!==undefined&&data['l2c']!==undefined&&data['price']!=='skip'&&data['l2c']!=='skip'){
+        const t=data['price']*(data['l2c']/100);targetCPLnote=`Dein Ziel-CPL liegt bei max. <b>${t.toFixed(0)} €</b> (Preis ${data['price']} € × ${data['l2c']} % Lead→Kunde).`;}
+    });
+    const sStat=worst(statuses);stageStatus[st.key]=sStat;
+    if(sStat==='r'&&!firstRed)firstRed=st;
+    if(sStat==='y'&&!firstYellow)firstYellow=st;
+    const stTitle=st.hasPath?`${st.title} · ${st.paths[sellPath].label}`:st.title;
+    const pill={g:'Stark',y:'Ausbaufähig',r:'Engpass',u:'Nicht erfasst'}[sStat];
+    let kpiHtml=rows.map(row=>{let line=`<div class="kpi"><span class="kdot ${row.dotClass}"></span><span class="kn">${row.k.label}</span><span class="kv">${row.valTxt}</span>`;if(row.r==='r'||row.r==='y')line+=`<span class="kfix">→ ${row.k.fix}</span>`;return line+'</div>';}).join('');
+    cards.insertAdjacentHTML('beforeend',`<div class="stagecard ${sStat}"><div class="sc-head"><h4>${st.num}. ${stTitle}</h4><span class="pill ${sStat}">${pill}</span></div><div class="kpis">${kpiHtml}</div></div>`);
+  });
+
+  // gauge
+  const score=scoreN?Math.round(scoreSum/scoreN*100):0;
+  const arc=document.getElementById('gaugeArc');const C=327;
+  document.getElementById('gaugeNum').textContent=scoreN?score+'%':'–';
+  setTimeout(()=>{arc.style.transition='stroke-dashoffset 1s ease';arc.style.strokeDashoffset=C-(C*score/100);
+    arc.setAttribute('stroke',score>=67?'#7fd18c':(score>=40?'#f0b860':'#f08a8a'));},150);
+
+  // priority
+  const pr=document.getElementById('priority');const priorityStage=firstRed||firstYellow;
+  if(priorityStage){
+    const adGood=stageStatus['ad']==='g';
+    let diag=(priorityStage.key!=='ad'&&adGood)?'Deine Anzeige zieht — das Problem sitzt also <b>im Funnel</b>, nicht im Creative.':(priorityStage.key==='ad'?'Es fängt schon bei der Anzeige an — <b>erst hier ansetzen</b>.':'');
+    pr.innerHTML=`<div class="priority"><div class="tag">${firstRed?'Dein größter Hebel':'Dein nächster Hebel'}</div>
+      <h3>${priorityStage.num}. ${priorityStage.hasPath?priorityStage.title+' · '+priorityStage.paths[sellPath].label:priorityStage.title}</h3>
+      <p>${diag} Pack diese Stufe zuerst an — sie blockiert alles darunter.${targetCPLnote?'<br>'+targetCPLnote:''}</p></div>`;
+    document.getElementById('resTitle').innerHTML=firstRed?'Dein Funnel hat einen <em>klaren Engpass</em>':'Dein Funnel läuft — mit <em>Luft nach oben</em>';
+  }else{
+    pr.innerHTML=`<div class="priority allgood"><div class="tag">Starker Funnel</div><h3>Alle erfassten Stufen sind grün 🎉</h3><p>Sauber! Jetzt geht's ums <b>Skalieren &amp; Automatisieren</b> — mehr Quellen, KI-Mitarbeiter, das System ohne dich.${targetCPLnote?'<br>'+targetCPLnote:''}</p></div>`;
+    document.getElementById('resTitle').innerHTML='Dein Funnel steht — <em>Zeit zu skalieren</em>';
+  }
+
+  // unknown nudge as a card
+  if(unknownCount>=Math.ceil(totalKpi/2)){
+    cards.insertAdjacentHTML('afterbegin',`<div class="stagecard u"><div class="sc-head"><h4>⚠️ Du trackst zu wenig</h4><span class="pill u">${unknownCount}/${totalKpi} offen</span></div><div class="kpis"><div class="kpi"><span class="kn">Was du nicht misst, kannst du nicht verbessern — oft der eigentliche erste Engpass. Wir richten dir das Tracking gemeinsam ein.</span></div></div></div>`);
+  }
+
+  renderLeak(stageStatus);
+  renderBlueprint(priorityStage?priorityStage.key:null);
+  show('result');window.scrollTo(0,0);
+}
+
+/* ---- leak bars ---- */
+function renderLeak(stageStatus){
+  const widths={ad:100,lp:82,mail:66,sell:48,eco:34};
+  const lbl={ad:'Anzeige',lp:'Landingpage',mail:'E-Mail',sell:'Verkaufen',eco:'Wirtschaftl.'};
+  const txt={g:'stark',y:'ausbaufähig',r:'Engpass',u:'nicht erfasst'};
+  let html='';
+  ORDER.forEach(k=>{const s=stageStatus[k]||'u';html+=`<div class="lrow"><span class="ln">${lbl[k]}</span><div class="lbar ${s}" style="width:${widths[k]}%">${txt[s]}</div></div>`;});
+  document.getElementById('leak').innerHTML=html;
+}
+
+/* ---- KI-Funnel Blueprint (highlight bottleneck module) ---- */
+function renderBlueprint(bnKey){
+  const nodes=STAGES.map(s=>({key:s.key,title:s.title.split(' ')[0],ki:s.kiName,kd:s.kiDesc}));
+  const W=860,n=nodes.length,gap=14,nw=(W-40-gap*(n-1))/n;
+  let svg=`<svg viewBox="0 0 ${W} 250" width="100%" preserveAspectRatio="xMidYMid meet" font-family="Jost, sans-serif"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 Z" fill="#7d93a8"/></marker></defs>`;
+  nodes.forEach((nd,i)=>{
+    const x=20+i*(nw+gap), cx=x+nw/2, hot=nd.key===bnKey;
+    const stroke=hot?'#FDDF5B':'#cdb08f', fillN=hot?'#2c2a14':'#1b3251';
+    svg+=`<rect x="${x}" y="34" width="${nw}" height="56" rx="11" fill="${fillN}" stroke="${stroke}" stroke-width="${hot?2:1}"/>`;
+    svg+=`<text x="${cx}" y="58" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="600">${nd.title}</text>`;
+    svg+=`<text x="${cx}" y="76" text-anchor="middle" fill="${hot?'#FDDF5B':'#9fb4c6'}" font-size="10">${hot?'★ dein Hebel':'Stufe '+(i+1)}</text>`;
+    if(i<n-1){const nx=20+(i+1)*(nw+gap);svg+=`<line x1="${x+nw}" y1="62" x2="${nx}" y2="62" stroke="#7d93a8" stroke-width="1.5" marker-end="url(#arr)"/>`;}
+    // KI module
+    svg+=`<line x1="${cx}" y1="90" x2="${cx}" y2="120" stroke="#3a5e72" stroke-width="1.3"/>`;
+    svg+=`<rect x="${x}" y="120" width="${nw}" height="58" rx="9" fill="#0f2417" stroke="${hot?'#FDDF5B':'#2f6b4d'}"/>`;
+    svg+=`<text x="${cx}" y="140" text-anchor="middle" fill="#bfe9d4" font-size="10.5" font-weight="600">🤖 ${nd.ki}</text>`;
+    const words=nd.kd.split(' ');let l1=words.slice(0,3).join(' '),l2=words.slice(3).join(' ');
+    svg+=`<text x="${cx}" y="156" text-anchor="middle" fill="#7fbfa0" font-size="9">${l1}</text>`;
+    if(l2)svg+=`<text x="${cx}" y="169" text-anchor="middle" fill="#7fbfa0" font-size="9">${l2}</text>`;
+  });
+  // analytics bar
+  svg+=`<rect x="20" y="196" width="${W-40}" height="42" rx="10" fill="#102132" stroke="#3a5e72"/>`;
+  svg+=`<text x="40" y="222" fill="#b3dde9" font-size="12" font-weight="700">🤖 KI verbindet alles</text>`;
+  svg+=`<text x="${W-40}" y="222" text-anchor="end" fill="#7fd18c" font-size="11" font-weight="600">füllt dein Tracking · findet den nächsten Engpass · durchgehend</text>`;
+  svg+=`</svg>`;
+  document.getElementById('bp').innerHTML=svg;
+}
+
+/* ---- nav ---- */
+function show(id){['intro','form','result'].forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));}
+function start(){renderStages();show('form');window.scrollTo(0,0);}
+function restart(){for(const k in data)delete data[k];sellPath='call';renderStages();show('intro');window.scrollTo(0,0);}
+</script>
+</body>
+</html>

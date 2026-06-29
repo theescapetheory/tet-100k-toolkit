@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KI-Treppe — One-Pager · The Escape Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0d1c32;--hellblau:#b3dde9;--tetblau:#bfd7e8;--camel:#cdb08f;
+    --gelb:#FDDF5B;--paper:#f7f4ee;--ink:#0d1c32;--muted:#5a6b80;--line:#e3ddd2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Jost',system-ui,sans-serif;letter-spacing:-0.02em;
+    background:#e9e4da;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;
+    padding:24px 14px;
+  }
+  .serif{font-family:'Playfair Display',serif;letter-spacing:0}
+
+  .page{
+    width:210mm;max-width:100%;min-height:297mm;margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 30px 70px -30px rgba(13,28,50,.4);
+    padding:26mm 20mm 18mm;position:relative;overflow:hidden;
+  }
+  .page::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;
+    background:linear-gradient(90deg,var(--navy),var(--camel) 60%,var(--gelb));}
+  .page::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;
+    border-radius:50%;background:radial-gradient(circle,rgba(191,215,232,.5),transparent 70%);}
+
+  .brand{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--camel);margin-bottom:14px;position:relative}
+  h1{font-family:'Playfair Display',serif;font-size:40px;font-weight:800;line-height:1.05;margin-bottom:10px;position:relative}
+  h1 em{font-style:normal;color:#1c6fb0}
+  .lede{font-size:15.5px;color:var(--muted);max-width:150mm;margin-bottom:6px;position:relative}
+  .lede b{color:var(--ink);font-weight:600}
+  .hl{background:linear-gradient(transparent 55%, var(--gelb) 55%);font-weight:600;color:var(--ink)}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:20px 0 6px;position:relative}
+  .col-h{grid-column:1/-1;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:6px 0 2px;border-bottom:1px solid var(--line);padding-bottom:5px}
+  .row{display:flex;gap:11px;align-items:flex-start;padding:7px 0}
+  .badge{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px}
+  .badge.peak{background:var(--gelb);color:var(--navy)}
+  .badge.base{background:var(--camel);color:var(--navy);font-size:15px}
+  .base-row{border-top:1px dashed var(--line);margin-top:4px;padding-top:9px!important}
+  .base-row .st small{color:var(--camel)!important;font-weight:700}
+  .rt{font-size:13.5px}
+  .rt .st{font-weight:700;font-size:14px}
+  .rt .st small{color:var(--muted);font-weight:500}
+  .rt .tl{color:#1c6fb0;font-weight:600}
+
+  .flowbar{display:flex;align-items:stretch;gap:0;margin:16px 0 4px;position:relative;flex-wrap:wrap}
+  .fb{flex:1 1 0;min-width:120px;background:#fff;border:1px solid var(--line);padding:11px 12px;position:relative}
+  .fb:not(:last-child){border-right:none}
+  .fb .n{font-weight:900;color:var(--camel);font-size:13px}
+  .fb .x{font-size:12.5px;font-weight:600;margin-top:2px}
+  .fb .d{font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.35}
+
+  .cta{margin-top:18px;background:var(--navy);color:#fff;border-radius:14px;padding:18px 22px;
+    display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;flex-wrap:wrap}
+  .cta .ct{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;line-height:1.2;flex:1 1 200px}
+  .cta .ct span{color:var(--gelb)}
+  .keys{display:flex;gap:10px;flex:0 0 auto}
+  .key{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:9px 15px;text-align:center}
+  .key b{display:block;font-size:18px;font-weight:900;color:var(--gelb);letter-spacing:.05em}
+  .key small{font-size:10px;opacity:.75}
+
+  .edge{margin-top:14px;font-size:12px;color:var(--muted);border-left:3px solid var(--camel);padding-left:12px;position:relative}
+  .edge b{color:var(--ink)}
+  .signoff{margin-top:16px;font-size:11px;color:var(--muted);text-align:center;letter-spacing:.04em;position:relative}
+
+  @media print{
+    body{background:#fff;padding:0}
+    .page{box-shadow:none;width:auto;min-height:auto;margin:0;padding:18mm 16mm}
+    @page{size:A4;margin:0}
+  }
+  @media(max-width:760px){.page{padding:30px 22px}.grid{grid-template-columns:1fr}h1{font-size:30px}}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="brand">The Escape Theory · Experten für KI &amp; automatisierten Funnel-Aufbau</div>
+    <h1>Die <em>KI-Treppe</em><br>zum 100K-Business</h1>
+    <p class="lede"><b>Du machst schon 5–10K im Monat, aber die Umsätze schwanken — und der nächste Schritt fühlt sich groß an.</b> Für jede Stufe deines Funnels gibt es <span class="hl">genau ein KI-Tool</span>, das dich nach oben bringt. Hier ist die Landkarte.</p>
+
+    <div class="grid">
+      <div class="col-h">Die Stufen — und dein Tool pro Stufe</div>
+
+      <div class="row"><div class="badge peak">★</div><div class="rt"><div class="st">100K — vollautomatisiert <small>· das Ziel</small></div><div>Mehrere Quellen, KI-Team, läuft ohne dich.</div></div></div>
+      <div class="row"><div class="badge">3</div><div class="rt"><div class="st">Automatisieren <small>· Evergreen</small></div><div class="tl">→ KI-Mitarbeiter + Workflow-Automation</div></div></div>
+
+      <div class="row"><div class="badge">2</div><div class="rt"><div class="st">Verkaufen <small>· Call &amp; Webinar</small></div><div class="tl">→ Deine KI-Verkaufsmaschine: Skripte, Qualifizierung &amp; Funnel-Analyse</div></div></div>
+      <div class="row"><div class="badge">1</div><div class="rt"><div class="st">Leads sammeln <small>· Freebie</small></div><div class="tl">→ KI-Landingpage- &amp; Freebie-Builder auf Knopfdruck</div></div></div>
+
+      <div class="row"><div class="badge">0</div><div class="rt"><div class="st">Sichtbarkeit <small>· Social Media</small></div><div class="tl">→ KI-Content-Maschine, die in deinem Ton postet</div></div></div>
+      <div class="row base-row"><div class="badge base">🧬</div><div class="rt"><div class="st">Das Fundament <small>· die Basis unter der Treppe</small></div><div class="tl">→ Dein Claude-Fundament — damit KI wie du klingt</div></div></div>
+    </div>
+
+    <div class="flowbar">
+      <div class="fb"><div class="n">1</div><div class="x">Diagnose</div><div class="d">Wo stehst du — wie automatisiert bist du schon?</div></div>
+      <div class="fb"><div class="n">2</div><div class="x">Tool-Map</div><div class="d">Das eine Tool für deine nächste Stufe.</div></div>
+      <div class="fb"><div class="n">3</div><div class="x">Geschenk</div><div class="d">KI-Auswertung deiner Ads-KPIs + Anleitung „Meta-Suite × Sheet" — gratis.</div></div>
+      <div class="fb"><div class="n">4</div><div class="x">Skalieren</div><div class="d">Gemeinsam zum vollautomatisierten Funnel.</div></div>
+    </div>
+
+    <div class="cta">
+      <div class="ct">Welches KI-Tool bringt <span>dich</span> auf die nächste Stufe?</div>
+      <!-- ⚠️ href: durch echten iClose-/Grid-Kalender-Link ersetzen (für Print später QR-Code möglich) -->
+      <div class="keys">
+        <a class="key" href="https://strategie.lovelifepassport.com/strategiejuni26?utm_source=one-pager&utm_medium=print&utm_campaign=business-breakfast-ki&utm_content=strategie-call" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b style="color:var(--gelb)">📅 Call buchen</b><small>Strategie-Call</small></a>
+        <div class="key"><b>222</b><small>The Circle</small></div>
+      </div>
+    </div>
+
+    <p class="edge"><b>Im Programm bekommst du das alles — eingerichtet.</b> Jedes dieser KI-Systeme — unsere eigenen Lösungen, die wir selbst gebaut haben und täglich nutzen — dazu Mentoren, die deinen vollautomatisierten Funnel mit dir aufbauen. Andere zeigen dir Folien über KI. Wir geben dir die fertige Maschine.</p>
+
+    <p class="signoff">theescapetheory.de · The Circle · 100 Schritte zu 100K</p>
+  </div>
+</body>
+</html>

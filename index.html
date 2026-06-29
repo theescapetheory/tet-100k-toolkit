@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dein 100K-Toolkit · The Escape Theory</title>
+<meta name="description" content="Alle Tools deines Business Breakfast an einem Ort: KI-Funnel-Analyse, Tracking-Sheet, Automatik-Anleitung und mehr.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- =========================================================
+     DEIN 100K-TOOLKIT — Hub-Seite (ein Link, darin alles).
+     Für Alex zum Teilen / in der Community pinnen.
+     ⚠️ CONFIG unten: Sheet-Kopier-Link + Call-Link eintragen.
+     ========================================================= -->
+<style>
+  :root{--navy:#0d1c32;--navy-2:#13263f;--navy-3:#1b3251;--hellblau:#b3dde9;--camel:#cdb08f;--gelb:#FDDF5B;--green:#7fd18c;--muted:rgba(255,255,255,.6);--line:rgba(179,221,233,.14)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Jost',system-ui,sans-serif;letter-spacing:-.01em;background:var(--navy);color:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .serif{font-family:'Playfair Display',serif;letter-spacing:0}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  .hl{color:var(--hellblau)} .muted{color:var(--muted)}
+  header{text-align:center;padding:60px 20px 30px;background:radial-gradient(120% 90% at 50% -10%,rgba(179,221,233,.14),transparent 60%)}
+  .kicker{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--camel);border:1px solid rgba(205,176,143,.4);padding:7px 16px;border-radius:100px;margin-bottom:20px}
+  header h1{font-family:'Playfair Display',serif;font-size:clamp(30px,6vw,48px);font-weight:800;line-height:1.05;margin-bottom:14px}
+  header h1 em{font-style:normal;color:var(--hellblau)}
+  header p{max-width:520px;margin:0 auto;color:rgba(255,255,255,.84);font-size:clamp(15px,2.3vw,18px)}
+  .grid{display:grid;gap:14px;padding:24px 0 10px}
+  .card{display:flex;gap:16px;align-items:flex-start;background:var(--navy-2);border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-decoration:none;color:#fff;transition:transform .15s,border-color .15s}
+  .card:hover{transform:translateY(-2px);border-color:var(--hellblau)}
+  .card .ic{flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:rgba(179,221,233,.1);border:1px solid var(--line);display:grid;place-items:center;font-size:22px}
+  .card .bd{flex:1}
+  .card h3{font-size:18px;font-weight:700;margin-bottom:3px}
+  .card p{font-size:14px;color:rgba(255,255,255,.78)}
+  .card .arr{align-self:center;color:var(--camel);font-size:20px;font-weight:700}
+  .card.hot{background:linear-gradient(135deg,rgba(253,223,91,.14),var(--navy-2));border-color:rgba(253,223,91,.5)}
+  .card.hot .ic{background:rgba(253,223,91,.14);border-color:rgba(253,223,91,.3)}
+  .pill{display:inline-block;margin-top:8px;font-size:11px;font-weight:600;border-radius:99px;padding:3px 10px}
+  .pill.free{color:#9fe0c3;background:rgba(127,209,140,.14);border:1px solid rgba(127,209,140,.3)}
+  .pill.soon{color:var(--camel);background:rgba(205,176,143,.12);border:1px solid rgba(205,176,143,.3)}
+  .foot{text-align:center;color:rgba(255,255,255,.32);font-size:12px;padding:30px 20px 50px}
+  @media(max-width:560px){.card .arr{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">The Escape Theory · Business Breakfast</div>
+  <h1>Dein <em>100K-Toolkit</em></h1>
+  <p>Alles, was du heute bekommst — an einem Ort. Klick dich durch, in deinem Tempo.</p>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <a class="card hot" href="https://theescapetheory.github.io/100-schritte-zu-100k/" target="_blank" rel="noopener">
+      <div class="ic">🤖</div>
+      <div class="bd"><h3>Der 100K-KI-Check</h3><p>In 2 Minuten: dein 100K-Reifegrad + KI-Automatisierungsgrad — und die eine Stufe, die dich bremst.</p><span class="pill free">kostenlos · 2 Min</span></div>
+      <div class="arr">→</div>
+    </a>
+
+    <a class="card" href="funnel-analyse.html" target="_blank" rel="noopener">
+      <div class="ic">🩻</div>
+      <div class="bd"><h3>Die 100K-Funnel-Analyse</h3><p>Trag deine echten Zahlen ein → Funnel-Gesundheit, größter Engpass &amp; dein KI-Hebel, Stufe für Stufe.</p><span class="pill free">kostenlos</span></div>
+      <div class="arr">→</div>
+    </a>
+
+    <a class="card" href="SHEET_COPY" target="_blank" rel="noopener" id="sheetCard">
+      <div class="ic">📊</div>
+      <div class="bd"><h3>Dein Tracking-Sheet</h3><p>Dieselben Funnel, mit denen wir arbeiten — als Vorlage zum Selbst-Befüllen. Du bekommst deine eigene Kopie.</p><span class="pill soon" id="sheetPill">Kopier-Link folgt</span></div>
+      <div class="arr">→</div>
+    </a>
+
+    <a class="card" href="meta-suite-anleitung.html" target="_blank" rel="noopener">
+      <div class="ic">⚙️</div>
+      <div class="bd"><h3>Meta-Ads automatisch tracken</h3><p>Schritt-für-Schritt: dein Sheet füllt &amp; bewertet sich täglich von selbst (Make + KI) — kein Abtippen.</p><span class="pill free">Anleitung</span></div>
+      <div class="arr">→</div>
+    </a>
+
+    <a class="card" href="ki-treppe.html" target="_blank" rel="noopener">
+      <div class="ic">🪜</div>
+      <div class="bd"><h3>Die KI-Treppe</h3><p>Die Landkarte: welches KI-Tool dich auf die nächste Stufe bringt — und was im Programm steckt.</p></div>
+      <div class="arr">→</div>
+    </a>
+
+    <a class="card" href="one-pager.html" target="_blank" rel="noopener">
+      <div class="ic">📄</div>
+      <div class="bd"><h3>One-Pager (zum Ausdrucken)</h3><p>Die KI-Treppe auf einer Seite — dein Handout zum Mitnehmen.</p></div>
+      <div class="arr">→</div>
+    </a>
+
+    <a class="card hot" href="CALL_URL" target="_blank" rel="noopener" id="callCard">
+      <div class="ic">📅</div>
+      <div class="bd"><h3>Dein Strategie-Call</h3><p>Wir werten deine Zahlen gemeinsam aus und zeigen dir den schnellsten Hebel zur nächsten Stufe.</p><span class="pill free">kostenlos</span></div>
+      <div class="arr">→</div>
+    </a>
+
+  </div>
+</main>
+
+<div class="foot">© The Escape Theory · 100 Schritte zu 100K</div>
+
+<script>
+  // ⚠️ Hier eintragen, sobald vorhanden:
+  const CONFIG = {
+    // Google-Sheet-Kopier-Link (vom Kollegen) — Format: …/spreadsheets/d/<ID>/copy
+    sheetCopyUrl: "",
+    // Strategie-Call (iClose/Grid)
+    callUrl: "https://strategie.lovelifepassport.com/strategiejuni26?utm_source=toolkit&utm_medium=hub&utm_campaign=business-breakfast-ki&utm_content=strategie-call"
+  };
+  // Sheet-Karte: solange kein Google-Sheet-Link da ist → xlsx-Download als Übergang
+  const sc=document.getElementById('sheetCard');
+  if(CONFIG.sheetCopyUrl){ sc.href=CONFIG.sheetCopyUrl; document.getElementById('sheetPill').textContent='eigene Kopie erstellen'; document.getElementById('sheetPill').className='pill free'; }
+  else { sc.href='https://theescapetheory.github.io/100-schritte-zu-100k/100-Schritte-zu-100K-Tracking-System.xlsx'; }
+  document.getElementById('callCard').href=CONFIG.callUrl;
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta-Ads → Sheet automatisch verbinden — die KI-Anleitung · The Escape Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- ===================================================================
+     META-ADS → GOOGLE SHEET VOLLAUTOMATISCH (Selbstbau-Anleitung, Make.com)
+     Teil des Business-Breakfast-Geschenks. KEIN Screenshot, KEIN Abtippen.
+     Kunden: Done-for-you. Interessenten: diese Anleitung.
+
+     ⚠️⚠️ STATUS: TECHNISCH FERTIG — VOR ROLLOUT EINMAL REAL TESTEN ⚠️⚠️
+     Noch NICHT mit echten Zugängen verifiziert. Erst nach Testlauf an
+     Interessenten geben. Test-Auftrag für den Kollegen:
+     outputs/escape-theorie/ki-toolkit/_AUFTRAG-meta-make-automatik.md
+     Nach dem Test: klickgenaue Modulnamen + Screenshots einsetzen.
+
+     ⚠️ CONFIG.callUrl: echten iClose-/Grid-Kalender-Link eintragen.
+     =================================================================== -->
+<style>
+  :root{
+    --navy:#0d1c32;--navy-2:#13263f;--navy-3:#1b3251;
+    --hellblau:#b3dde9;--tetblau:#bfd7e8;--camel:#cdb08f;--gelb:#FDDF5B;
+    --green:#7fd18c;--muted:rgba(255,255,255,.62);--line:rgba(179,221,233,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Jost',system-ui,sans-serif;letter-spacing:-.01em;background:var(--navy);color:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .serif{font-family:'Playfair Display',serif;letter-spacing:0}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  .hl{color:var(--hellblau)} .cam{color:var(--camel)} .muted{color:var(--muted)}
+
+  .statusbar{background:linear-gradient(90deg,var(--navy-2),var(--navy-3));border-bottom:1px solid var(--line)}
+  .statusbar .row{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:11px 20px;flex-wrap:wrap;gap:8px}
+  .bm{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--hellblau);font-weight:600}
+  .bm .dot{width:7px;height:7px;border-radius:50%;background:var(--camel)}
+  .chip-time{font-size:12px;color:var(--camel);background:rgba(205,176,143,.1);border:1px solid var(--line);border-radius:99px;padding:5px 13px}
+
+  .hero{text-align:center;padding:54px 20px 34px;background:radial-gradient(120% 90% at 50% -10%,rgba(253,223,91,.12),transparent 60%)}
+  .kicker{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gelb);border:1px solid rgba(253,223,91,.4);padding:7px 16px;border-radius:100px;margin-bottom:20px}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(29px,5.4vw,45px);font-weight:800;line-height:1.08;margin-bottom:16px}
+  .hero h1 em{font-style:normal;color:var(--hellblau)}
+  .hero p{max-width:580px;margin:0 auto;color:rgba(255,255,255,.85);font-size:clamp(15px,2.4vw,18px)}
+
+  .resultbox{max-width:640px;margin:26px auto 0;background:rgba(127,209,140,.08);border:1px solid rgba(127,209,140,.35);border-left:3px solid var(--green);border-radius:12px;padding:16px 18px;font-size:14.5px;text-align:left}
+  .resultbox b{color:#fff}
+  .d4y{max-width:640px;margin:14px auto 0;background:rgba(205,176,143,.08);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:rgba(255,255,255,.8);text-align:left}
+  .d4y b{color:var(--camel)}
+
+  .flowmini{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:28px auto 0;max-width:640px}
+  .fm{background:var(--navy-2);border:1px solid var(--line);border-radius:11px;padding:11px 15px;font-size:13.5px;font-weight:600}
+  .fm small{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+  .fmar{color:var(--camel);font-weight:700}
+
+  .need{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:30px 0 6px}
+  .need .n{background:var(--navy-2);border:1px solid var(--line);border-radius:12px;padding:11px 16px;font-size:13.5px}
+  .need .n b{color:var(--hellblau)}
+
+  section{padding:30px 0}
+  .sechead{text-align:center;margin-bottom:8px}
+  .sechead .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--camel);font-weight:600}
+  .sechead h2{font-family:'Playfair Display',serif;font-size:clamp(22px,3.6vw,30px);font-weight:800;margin-top:6px}
+
+  .step{display:flex;gap:18px;background:var(--navy-2);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+  .step .sn{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:var(--gelb);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
+  .step h3{font-size:18px;font-weight:700;margin-bottom:5px}
+  .step p{font-size:14.5px;color:rgba(255,255,255,.82)}
+  .step ul{margin:9px 0 0 2px;list-style:none;display:flex;flex-direction:column;gap:6px}
+  .step li{font-size:14px;color:rgba(255,255,255,.82);padding-left:20px;position:relative}
+  .step li::before{content:"→";position:absolute;left:0;color:var(--camel);font-weight:700}
+  .step code{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--hellblau)}
+  .tip{margin-top:10px;font-size:13px;color:var(--camel)}
+  .tip b{color:#fff}
+
+  .promptbox{background:#0a1626;border:1px solid var(--line);border-radius:14px;margin-top:14px;overflow:hidden}
+  .promptbox .pbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--line)}
+  .promptbox .pbar span{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .copybtn{background:var(--gelb);color:var(--navy);border:none;font-family:inherit;font-weight:700;font-size:13px;padding:7px 14px;border-radius:9px;cursor:pointer}
+  .copybtn.done{background:var(--green)}
+  .promptbox pre{margin:0;padding:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;color:#d7e6f0;white-space:pre-wrap;max-height:260px;overflow:auto}
+
+  .repeat{text-align:center;background:var(--navy-2);border:1px dashed var(--line);border-radius:16px;padding:24px;margin-top:20px}
+  .repeat h3{font-size:18px;font-weight:700;margin-bottom:6px}
+  .repeat p{font-size:14.5px;color:var(--muted)}
+
+  .cta{text-align:center;margin-top:34px;padding:40px 22px;background:radial-gradient(120% 120% at 50% 0%,rgba(179,221,233,.12),transparent 60%);border:1px solid var(--line);border-radius:22px}
+  .cta h2{font-family:'Playfair Display',serif;font-size:clamp(22px,4.2vw,32px);font-weight:800;margin-bottom:12px}
+  .cta p{color:rgba(255,255,255,.84);max-width:500px;margin:0 auto 22px;font-size:15px}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--gelb);color:var(--navy);font-weight:700;font-size:16px;border:none;padding:16px 30px;border-radius:14px;cursor:pointer;text-decoration:none}
+  .btn:hover{transform:translateY(-2px)}
+  .foot{text-align:center;color:rgba(255,255,255,.32);font-size:12px;padding:26px 20px 46px}
+</style>
+</head>
+<body>
+
+<div class="statusbar"><div class="row">
+  <div class="bm"><span class="dot"></span>The Escape Theory · KI-Anleitung</div>
+  <div class="chip-time">⚙️ einmal einrichten · läuft dann von allein</div>
+</div></div>
+
+<header class="hero">
+  <span class="kicker">Teil deines Geschenks</span>
+  <h1>Verbinde deine <em>Meta-Ads</em> vollautomatisch mit deinem Tracking-Sheet</h1>
+  <p>Kein Screenshot. Kein Abtippen. Du baust dir eine <b>Automatik</b>, die deine Ad-Zahlen jeden Tag selbst aus Meta zieht, in dein Sheet schreibt — und die KI schreibt die <b>Auswertung gleich dazu</b>.</p>
+  <div class="resultbox">✅ <b>Das hast du am Ende:</b> Dein Sheet aktualisiert sich täglich von selbst. Du öffnest es morgens und alle Zahlen + die Ampel-Auswertung + ein KI-Kommentar stehen schon drin. Einmal einrichten (~20–30&nbsp;Min), dann nie wieder anfassen.</div>
+  <div class="d4y"><b>Du bist TET-Kunde?</b> Dann richten wir dir das im Done-for-you komplett ein — du musst nichts davon selbst machen. Diese Anleitung ist für alle, die's selbst aufsetzen wollen.</div>
+
+  <div class="flowmini">
+    <span class="fm">Meta Marketing API<small>deine Ad-Daten</small></span>
+    <span class="fmar">→</span>
+    <span class="fm">Make.com<small>holt &amp; verteilt täglich</small></span>
+    <span class="fmar">→</span>
+    <span class="fm">Google Sheet<small>füllt sich + KI wertet aus</small></span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="need">
+    <div class="n">✅ <b>Make.com</b>-Account (Gratis-Tarif reicht)</div>
+    <div class="n">✅ <b>Meta-Werbekonto</b> (Admin-Zugriff)</div>
+    <div class="n">✅ Dein <b>Google Tracking-Sheet</b></div>
+    <div class="n">✅ <b>Anthropic-API-Key</b> (für Schritt 4)</div>
+  </div>
+
+  <section>
+    <div class="sechead"><div class="k">Einmal aufsetzen</div><h2>So baust du die Automatik</h2></div>
+
+    <div class="step"><div class="sn">1</div><div>
+      <h3>Make.com-Account anlegen</h3>
+      <p>Geh auf <b>make.com</b> und registrier dich (kostenloser Tarif genügt für den Start). Make ist ein visuelles Automatik-Tool — du klickst Bausteine zusammen, kein Code.</p>
+    </div></div>
+
+    <div class="step"><div class="sn">2</div><div>
+      <h3>Neues Szenario → Meta-Ads-Baustein verbinden</h3>
+      <p>Erstelle ein neues Szenario und füg als ersten Baustein <b>„Facebook Ads / Meta"</b> hinzu, Aktion <code>Insights abrufen</code>.</p>
+      <ul>
+        <li>Beim ersten Mal: <b>mit deinem Meta-Konto verbinden</b> (ein Klick, Make meldet dich über Facebook an — das ist die echte, sichere Anbindung statt Token-Gefummel).</li>
+        <li>Wähl dein <b>Werbekonto</b> und den Zeitraum <code>gestern</code>.</li>
+        <li>Häk die Kennzahlen an, die du trackst: Ausgaben, Impressionen, Klicks, Ergebnisse/Leads, (falls vorhanden) Umsatz.</li>
+      </ul>
+    </div></div>
+
+    <div class="step"><div class="sn">3</div><div>
+      <h3>Zeile in den „Daten"-Tab anhängen</h3>
+      <p>Baustein <b>„Google Sheets → Zeile hinzufügen"</b>, Ziel: der Tab <b>„Daten"</b>. Pro Tag &amp; Kampagne landet eine neue Zeile — der Tab wächst einfach weiter.</p>
+      <ul>
+        <li>Mappe die Meta-Felder auf die Spalten: Datum · Kampagne · Werbekosten · Impressionen · Link-Klicks · LP-Aufrufe · Leads · (Umsatz).</li>
+        <li><b>Kein Datums-Matching, kein Monats-Tab, keine neue Automation pro Monat</b> — eine Automation, für immer.</li>
+      </ul>
+      <div class="tip">💡 Die Auswertung pro Monat / Tag / Kampagne macht danach das <b>„Monat — Dashboard"</b> über die Filter oben — vollautomatisch.</div>
+    </div></div>
+
+    <div class="step"><div class="sn">4</div><div>
+      <h3>KI-Auswertung als Baustein (das Herzstück)</h3>
+      <p>Füg einen <b>„Anthropic Claude"</b>- (oder OpenAI-) Baustein hinzu, Aktion „Nachricht senden", und verbinde ihn beim ersten Mal mit deinem <b>Anthropic-API-Key</b>. So schreibt die KI dir die Klartext-Analyse direkt ins Sheet — kein Selber-Interpretieren.</p>
+      <div class="promptbox">
+        <div class="pbar"><span>📋 Prompt für den KI-Baustein</span><button class="copybtn" onclick="copyPrompt(this)">Kopieren</button></div>
+        <pre id="prompt">Du bist mein TET-Tracking-Analyst. Hier sind meine Meta-Ads-Zahlen von gestern:
+Werbekosten: {{Werbekosten}} € | Impressionen: {{Impressionen}} | Klicks: {{Klicks}} | Leads: {{Leads}} | Umsatz: {{Umsatz}} €
+
+Rechne CPM, CPC, CPL, Opt-in-Rate und ROAS. Bewerte gegen diese Benchmarks (🟢/🟡/🔴):
+- Opt-in-Rate ≥40 % 🟢 · 25–39 % 🟡 · <25 % 🔴
+- ROAS ≥3 🟢 · 2–3 🟡 · <2 🔴
+- CTR ≥1,5 % 🟢
+
+Antworte in MAX 2 Sätzen: mein größter Engpass + der eine nächste Schritt. Keine Einleitung.</pre>
+      </div>
+      <p style="margin-top:12px">Häng danach nochmal einen <b>Google-Sheets-Baustein</b> an (<code>Zelle aktualisieren</code>) und schreib die KI-Antwort in deine Auswertungs-Spalte.</p>
+    </div></div>
+
+    <div class="step"><div class="sn">5</div><div>
+      <h3>Zeitplan setzen &amp; aktivieren</h3>
+      <p>Stell das Szenario unten links auf <b>täglich</b> (z. B. 7:00 Uhr) und schalt es auf <b>ON</b>. Fertig.</p>
+      <p style="margin-top:6px">Ab jetzt zieht Make jede Nacht deine Meta-Zahlen, schreibt sie ins Sheet und lässt die KI auswerten — <b>ganz ohne dich</b>.</p>
+    </div></div>
+
+    <div class="repeat">
+      <h3>🔁 Ab jetzt läuft's von allein</h3>
+      <p>Du öffnest morgens dein Sheet — die Zahlen von gestern, die Ampel und der KI-Kommentar stehen schon drin. Kein Export, kein Screenshot, kein Abtippen. Nie wieder.</p>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2 class="serif">Keine Lust auf Selbstbau?<br>Dann machen wir's für dich.</h2>
+    <p>Im Programm richten wir dir die komplette Automatik ein (Done-for-you) — verbunden mit deinem gesamten Funnel, nicht nur den Ads. Lass es uns im Strategie-Call anschauen.</p>
+    <a class="btn" id="ctaCall" href="#" target="_blank" rel="noopener">📅 Strategie-Call buchen — kostenlos →</a>
+  </div>
+</div>
+
+<div class="foot">The Escape Theory · Experten für KI &amp; vollautomatisierten Funnel-Aufbau</div>
+
+<script>
+  // ⚠️ Anne: echten iClose-/Grid-Kalender-Link eintragen.
+  const CONFIG={ callUrl:"https://strategie.lovelifepassport.com/strategiejuni26?utm_source=meta-anleitung&utm_medium=tool&utm_campaign=business-breakfast-ki&utm_content=strategie-call" };
+  document.getElementById('ctaCall').href=CONFIG.callUrl;
+  function copyPrompt(btn){
+    const t=document.getElementById('prompt').innerText;
+    navigator.clipboard.writeText(t).then(()=>{btn.textContent='✓ Kopiert';btn.classList.add('done');setTimeout(()=>{btn.textContent='Kopieren';btn.classList.remove('done');},2000);});
+  }
+</script>
+</body>
+</html>
