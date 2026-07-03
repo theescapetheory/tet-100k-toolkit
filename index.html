@@ -102,15 +102,17 @@
 <script>
   // ⚠️ Hier eintragen, sobald vorhanden:
   const CONFIG = {
-    // Google-Sheet-Kopier-Link — jeder Klick = eigene Kopie im Drive des Kunden
-    sheetCopyUrl: "https://docs.google.com/spreadsheets/d/1mQgUvD1hal3BI3yH0K6CdCk4CjVFbN0nETKlY_Tvlpk/copy",
+    // INTERIM (03.07.): korrekte Ads-Tracking-Vorlage als Datei-Download.
+    // (Der alte Google-Kopier-Link zeigte auf die falsche/alte Reifegrad-Version.)
+    // Sobald der neue, richtige Google-Sheet-Link da ist: hier die /copy-URL eintragen.
+    sheetCopyUrl: "",
+    sheetDownloadUrl: "https://theescapetheory.github.io/100-schritte-zu-100k/100-Schritte-zu-100K-Tracking-System.xlsx",
     // Strategie-Call (iClose/Grid)
     callUrl: "https://strategie.lovelifepassport.com/strategiejuni26?utm_source=toolkit&utm_medium=hub&utm_campaign=business-breakfast-ki&utm_content=strategie-call"
   };
-  // Sheet-Karte: solange kein Google-Sheet-Link da ist → xlsx-Download als Übergang
   const sc=document.getElementById('sheetCard');
   if(CONFIG.sheetCopyUrl){ sc.href=CONFIG.sheetCopyUrl; document.getElementById('sheetPill').textContent='eigene Kopie erstellen'; document.getElementById('sheetPill').className='pill free'; }
-  else { sc.href='https://theescapetheory.github.io/100-schritte-zu-100k/100-Schritte-zu-100K-Tracking-System.xlsx'; }
+  else { sc.href=CONFIG.sheetDownloadUrl; document.getElementById('sheetPill').textContent='Vorlage laden (Excel/Sheets)'; document.getElementById('sheetPill').className='pill free'; }
   document.getElementById('callCard').href=CONFIG.callUrl;
 </script>
 </body>
